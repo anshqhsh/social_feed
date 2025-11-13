@@ -1,0 +1,971 @@
+[
+  {
+    "id": 1,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "오늘 React 18의 새로운 기능들을 공부했습니다! Concurrent Features가 정말 흥미롭네요 🚀 #React #개발자",
+    "images": ["https://picsum.photos/500/300?random=1"],
+    "createdAt": "2024-01-15T10:30:00Z",
+    "likes": 42,
+    "retweets": 12,
+    "comments": 8,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 2,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "새로운 디자인 시스템을 만들고 있어요. 일관성 있는 컴포넌트 라이브러리의 중요성을 다시 한번 느낍니다 ✨",
+    "images": [],
+    "createdAt": "2024-01-15T09:15:00Z",
+    "likes": 28,
+    "retweets": 5,
+    "comments": 3,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 3,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "TypeScript와 함께하면 개발이 훨씬 안전해지네요. 타입 에러를 런타임 전에 잡을 수 있어서 좋아요! 💪",
+    "images": [
+      "https://picsum.photos/500/300?random=3",
+      "https://picsum.photos/500/300?random=4"
+    ],
+    "createdAt": "2024-01-15T08:00:00Z",
+    "likes": 67,
+    "retweets": 23,
+    "comments": 15,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 4,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "GraphQL vs REST API... 각각의 장단점이 명확하네요. 프로젝트에 따라 선택하는 게 중요합니다.",
+    "images": [],
+    "createdAt": "2024-01-14T22:30:00Z",
+    "likes": 34,
+    "retweets": 8,
+    "comments": 12,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 5,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "오늘 배포 성공! 🎉 CI/CD 파이프라인 구축 완료했습니다.",
+    "images": ["https://picsum.photos/500/300?random=7"],
+    "createdAt": "2024-01-14T20:15:00Z",
+    "likes": 89,
+    "retweets": 31,
+    "comments": 24,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 6,
+    "author": {
+      "name": "강데이터",
+      "username": "kangdata",
+      "profileImage": "https://picsum.photos/40/40?random=8",
+      "verified": false
+    },
+    "content": "머신러닝 모델 학습 중... 데이터 전처리가 정말 중요하다는 걸 다시 느꼈어요.",
+    "images": [],
+    "createdAt": "2024-01-14T18:45:00Z",
+    "likes": 45,
+    "retweets": 14,
+    "comments": 7,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 7,
+    "author": {
+      "name": "윤모바일",
+      "username": "yoonmobile",
+      "profileImage": "https://picsum.photos/40/40?random=9",
+      "verified": true
+    },
+    "content": "React Native로 크로스 플랫폼 앱 개발 중입니다. 한 번의 코드로 iOS와 Android 모두 지원! 📱",
+    "images": [
+      "https://picsum.photos/500/300?random=10",
+      "https://picsum.photos/500/300?random=11",
+      "https://picsum.photos/500/300?random=12"
+    ],
+    "createdAt": "2024-01-14T16:20:00Z",
+    "likes": 112,
+    "retweets": 42,
+    "comments": 28,
+    "isLiked": true,
+    "isRetweeted": true
+  },
+  {
+    "id": 8,
+    "author": {
+      "name": "임클라우드",
+      "username": "limcloud",
+      "profileImage": "https://picsum.photos/40/40?random=13",
+      "verified": false
+    },
+    "content": "AWS Lambda로 서버리스 아키텍처 구축 완료. 비용 절감 효과가 정말 크네요! ☁️",
+    "images": [],
+    "createdAt": "2024-01-14T14:10:00Z",
+    "likes": 56,
+    "retweets": 19,
+    "comments": 11,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 9,
+    "author": {
+      "name": "한보안",
+      "username": "hansecurity",
+      "profileImage": "https://picsum.photos/40/40?random=14",
+      "verified": true
+    },
+    "content": "보안 취약점 점검 완료. 정기적인 보안 감사가 얼마나 중요한지 알 수 있었습니다. 🔒",
+    "images": ["https://picsum.photos/500/300?random=15"],
+    "createdAt": "2024-01-14T12:00:00Z",
+    "likes": 73,
+    "retweets": 27,
+    "comments": 16,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 10,
+    "author": {
+      "name": "서데브옵스",
+      "username": "seodevops",
+      "profileImage": "https://picsum.photos/40/40?random=16",
+      "verified": false
+    },
+    "content": "Docker 컨테이너화로 배포 프로세스가 훨씬 간단해졌어요. 환경 차이로 인한 문제가 사라졌습니다! 🐳",
+    "images": [],
+    "createdAt": "2024-01-14T10:30:00Z",
+    "likes": 91,
+    "retweets": 35,
+    "comments": 22,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 11,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "Next.js 15의 새로운 기능들을 테스트해보고 있어요. App Router가 정말 강력하네요!",
+    "images": ["https://picsum.photos/500/300?random=17"],
+    "createdAt": "2024-01-14T08:15:00Z",
+    "likes": 124,
+    "retweets": 48,
+    "comments": 33,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 12,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "Figma에서 디자인 시스템 구축 중입니다. 컴포넌트 재사용성이 정말 중요하네요.",
+    "images": [],
+    "createdAt": "2024-01-14T06:00:00Z",
+    "likes": 38,
+    "retweets": 12,
+    "comments": 6,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 13,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "Tailwind CSS로 스타일링하니 개발 속도가 빨라졌어요. 유틸리티 클래스의 힘! 💨",
+    "images": [
+      "https://picsum.photos/500/300?random=18",
+      "https://picsum.photos/500/300?random=19"
+    ],
+    "createdAt": "2024-01-13T23:45:00Z",
+    "likes": 67,
+    "retweets": 25,
+    "comments": 18,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 14,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "PostgreSQL로 데이터베이스 최적화 작업 중입니다. 인덱싱이 성능에 미치는 영향이 정말 크네요.",
+    "images": [],
+    "createdAt": "2024-01-13T21:30:00Z",
+    "likes": 52,
+    "retweets": 16,
+    "comments": 9,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 15,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "오늘 코드 리뷰에서 좋은 피드백을 받았어요. 동료들의 조언이 정말 도움이 됩니다! 🙏",
+    "images": ["https://picsum.photos/500/300?random=20"],
+    "createdAt": "2024-01-13T19:15:00Z",
+    "likes": 78,
+    "retweets": 29,
+    "comments": 21,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 16,
+    "author": {
+      "name": "강데이터",
+      "username": "kangdata",
+      "profileImage": "https://picsum.photos/40/40?random=8",
+      "verified": false
+    },
+    "content": "데이터 시각화 대시보드 만들고 있어요. Chart.js로 그래프를 그리니 정말 예쁘네요! 📊",
+    "images": [],
+    "createdAt": "2024-01-13T17:00:00Z",
+    "likes": 43,
+    "retweets": 13,
+    "comments": 8,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 17,
+    "author": {
+      "name": "윤모바일",
+      "username": "yoonmobile",
+      "profileImage": "https://picsum.photos/40/40?random=9",
+      "verified": true
+    },
+    "content": "앱 성능 최적화 완료! 번들 사이즈를 줄이고 lazy loading을 적용했어요. 🚀",
+    "images": [
+      "https://picsum.photos/500/300?random=21",
+      "https://picsum.photos/500/300?random=22"
+    ],
+    "createdAt": "2024-01-13T15:45:00Z",
+    "likes": 95,
+    "retweets": 37,
+    "comments": 26,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 18,
+    "author": {
+      "name": "임클라우드",
+      "username": "limcloud",
+      "profileImage": "https://picsum.photos/40/40?random=13",
+      "verified": false
+    },
+    "content": "Kubernetes로 컨테이너 오케스트레이션 설정 중입니다. 스케일링이 자동으로 되니 편하네요!",
+    "images": [],
+    "createdAt": "2024-01-13T13:30:00Z",
+    "likes": 61,
+    "retweets": 22,
+    "comments": 14,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 19,
+    "author": {
+      "name": "한보안",
+      "username": "hansecurity",
+      "profileImage": "https://picsum.photos/40/40?random=14",
+      "verified": true
+    },
+    "content": "JWT 토큰 기반 인증 시스템 구현 완료. 보안이 강화되었어요! 🔐",
+    "images": ["https://picsum.photos/500/300?random=23"],
+    "createdAt": "2024-01-13T11:15:00Z",
+    "likes": 84,
+    "retweets": 31,
+    "comments": 19,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 20,
+    "author": {
+      "name": "서데브옵스",
+      "username": "seodevops",
+      "profileImage": "https://picsum.photos/40/40?random=16",
+      "verified": false
+    },
+    "content": "모니터링 시스템 구축 완료. Grafana로 실시간 메트릭을 확인할 수 있어요! 📈",
+    "images": [],
+    "createdAt": "2024-01-13T09:00:00Z",
+    "likes": 49,
+    "retweets": 18,
+    "comments": 12,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 21,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "오늘 오픈소스 프로젝트에 첫 기여를 했어요! 기여하는 기분이 정말 좋네요. 🌟",
+    "images": ["https://picsum.photos/500/300?random=24"],
+    "createdAt": "2024-01-13T07:45:00Z",
+    "likes": 156,
+    "retweets": 58,
+    "comments": 41,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 22,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "디자인 토큰 시스템을 도입했어요. 일관성 있는 디자인이 가능해졌습니다!",
+    "images": [],
+    "createdAt": "2024-01-13T05:30:00Z",
+    "likes": 35,
+    "retweets": 11,
+    "comments": 5,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 23,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "Storybook으로 컴포넌트 문서화 중입니다. 개발자와 디자이너 간 소통이 쉬워졌어요! 📚",
+    "images": [
+      "https://picsum.photos/500/300?random=25",
+      "https://picsum.photos/500/300?random=26"
+    ],
+    "createdAt": "2024-01-12T23:15:00Z",
+    "likes": 72,
+    "retweets": 28,
+    "comments": 20,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 24,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "Redis 캐싱으로 API 응답 속도가 10배 빨라졌어요! 캐싱의 힘을 느꼈습니다. ⚡",
+    "images": [],
+    "createdAt": "2024-01-12T21:00:00Z",
+    "likes": 88,
+    "retweets": 33,
+    "comments": 24,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 25,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "테스트 코드 작성 중입니다. TDD 방식으로 개발하니 버그가 줄어들었어요! ✅",
+    "images": ["https://picsum.photos/500/300?random=27"],
+    "createdAt": "2024-01-12T18:45:00Z",
+    "likes": 64,
+    "retweets": 24,
+    "comments": 17,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 26,
+    "author": {
+      "name": "강데이터",
+      "username": "kangdata",
+      "profileImage": "https://picsum.photos/40/40?random=8",
+      "verified": false
+    },
+    "content": "데이터 파이프라인 구축 완료. ETL 프로세스가 자동화되었어요! 🔄",
+    "images": [],
+    "createdAt": "2024-01-12T16:30:00Z",
+    "likes": 41,
+    "retweets": 15,
+    "comments": 10,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 27,
+    "author": {
+      "name": "윤모바일",
+      "username": "yoonmobile",
+      "profileImage": "https://picsum.photos/40/40?random=9",
+      "verified": true
+    },
+    "content": "푸시 알림 기능 구현 완료! 사용자 경험이 개선되었어요. 🔔",
+    "images": [
+      "https://picsum.photos/500/300?random=28",
+      "https://picsum.photos/500/300?random=29"
+    ],
+    "createdAt": "2024-01-12T14:15:00Z",
+    "likes": 97,
+    "retweets": 36,
+    "comments": 27,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 28,
+    "author": {
+      "name": "임클라우드",
+      "username": "limcloud",
+      "profileImage": "https://picsum.photos/40/40?random=13",
+      "verified": false
+    },
+    "content": "CDN 설정으로 정적 자산 로딩 속도가 빨라졌어요. 전 세계 어디서나 빠르게! 🌍",
+    "images": [],
+    "createdAt": "2024-01-12T12:00:00Z",
+    "likes": 53,
+    "retweets": 20,
+    "comments": 13,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 29,
+    "author": {
+      "name": "한보안",
+      "username": "hansecurity",
+      "profileImage": "https://picsum.photos/40/40?random=14",
+      "verified": true
+    },
+    "content": "OWASP Top 10 취약점 점검 완료. 보안 강화 작업을 진행했어요! 🛡️",
+    "images": ["https://picsum.photos/500/300?random=30"],
+    "createdAt": "2024-01-12T09:45:00Z",
+    "likes": 76,
+    "retweets": 29,
+    "comments": 18,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 30,
+    "author": {
+      "name": "서데브옵스",
+      "username": "seodevops",
+      "profileImage": "https://picsum.photos/40/40?random=16",
+      "verified": false
+    },
+    "content": "GitHub Actions로 CI/CD 파이프라인 구축 완료. 자동화의 힘! 🤖",
+    "images": [],
+    "createdAt": "2024-01-12T07:30:00Z",
+    "likes": 82,
+    "retweets": 32,
+    "comments": 23,
+    "isLiked": true,
+    "isRetweeted": true
+  },
+  {
+    "id": 31,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "웹 접근성 개선 작업 중입니다. 모든 사용자가 접근할 수 있는 웹을 만들고 있어요! ♿",
+    "images": ["https://picsum.photos/500/300?random=31"],
+    "createdAt": "2024-01-12T05:15:00Z",
+    "likes": 108,
+    "retweets": 41,
+    "comments": 30,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 32,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "다크 모드 지원 추가 완료! 사용자 선호도에 맞춰 테마를 선택할 수 있어요. 🌙",
+    "images": [],
+    "createdAt": "2024-01-12T03:00:00Z",
+    "likes": 46,
+    "retweets": 17,
+    "comments": 11,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 33,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "PWA 기능 추가 완료! 오프라인에서도 사용할 수 있어요. 📱",
+    "images": [
+      "https://picsum.photos/500/300?random=32",
+      "https://picsum.photos/500/300?random=33"
+    ],
+    "createdAt": "2024-01-11T23:45:00Z",
+    "likes": 93,
+    "retweets": 35,
+    "comments": 25,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 34,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "마이크로서비스 아키텍처로 전환 중입니다. 각 서비스가 독립적으로 배포 가능해요!",
+    "images": [],
+    "createdAt": "2024-01-11T21:30:00Z",
+    "likes": 59,
+    "retweets": 22,
+    "comments": 15,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 35,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "코드 리팩토링 완료! 가독성이 향상되었어요. 깔끔한 코드가 최고예요. ✨",
+    "images": ["https://picsum.photos/500/300?random=34"],
+    "createdAt": "2024-01-11T19:15:00Z",
+    "likes": 71,
+    "retweets": 27,
+    "comments": 19,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 36,
+    "author": {
+      "name": "강데이터",
+      "username": "kangdata",
+      "profileImage": "https://picsum.photos/40/40?random=8",
+      "verified": false
+    },
+    "content": "데이터 분석 리포트 자동 생성 시스템 구축 중입니다. 인사이트를 쉽게 얻을 수 있어요! 📊",
+    "images": [],
+    "createdAt": "2024-01-11T17:00:00Z",
+    "likes": 37,
+    "retweets": 14,
+    "comments": 7,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 37,
+    "author": {
+      "name": "윤모바일",
+      "username": "yoonmobile",
+      "profileImage": "https://picsum.photos/40/40?random=9",
+      "verified": true
+    },
+    "content": "앱 스토어 출시 준비 중입니다! 곧 만나볼 수 있을 거예요. 🎉",
+    "images": [
+      "https://picsum.photos/500/300?random=35",
+      "https://picsum.photos/500/300?random=36"
+    ],
+    "createdAt": "2024-01-11T14:45:00Z",
+    "likes": 134,
+    "retweets": 51,
+    "comments": 38,
+    "isLiked": true,
+    "isRetweeted": true
+  },
+  {
+    "id": 38,
+    "author": {
+      "name": "임클라우드",
+      "username": "limcloud",
+      "profileImage": "https://picsum.photos/40/40?random=13",
+      "verified": false
+    },
+    "content": "서버리스 함수로 이벤트 처리 시스템 구축 완료. 비용 효율적이에요! 💰",
+    "images": [],
+    "createdAt": "2024-01-11T12:30:00Z",
+    "likes": 48,
+    "retweets": 18,
+    "comments": 12,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 39,
+    "author": {
+      "name": "한보안",
+      "username": "hansecurity",
+      "profileImage": "https://picsum.photos/40/40?random=14",
+      "verified": true
+    },
+    "content": "2FA 인증 기능 추가 완료! 보안이 한층 강화되었어요. 🔐",
+    "images": ["https://picsum.photos/500/300?random=37"],
+    "createdAt": "2024-01-11T10:15:00Z",
+    "likes": 87,
+    "retweets": 33,
+    "comments": 21,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 40,
+    "author": {
+      "name": "서데브옵스",
+      "username": "seodevops",
+      "profileImage": "https://picsum.photos/40/40?random=16",
+      "verified": false
+    },
+    "content": "인프라 모니터링 대시보드 구축 완료. 실시간으로 상태를 확인할 수 있어요! 📊",
+    "images": [],
+    "createdAt": "2024-01-11T08:00:00Z",
+    "likes": 55,
+    "retweets": 21,
+    "comments": 14,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 41,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "성능 프로파일링으로 병목 지점을 찾았어요. 최적화 작업 진행 중입니다! ⚡",
+    "images": ["https://picsum.photos/500/300?random=38"],
+    "createdAt": "2024-01-11T05:45:00Z",
+    "likes": 102,
+    "retweets": 39,
+    "comments": 28,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 42,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "애니메이션 효과 추가 완료! 사용자 경험이 더 부드러워졌어요. ✨",
+    "images": [],
+    "createdAt": "2024-01-11T03:30:00Z",
+    "likes": 44,
+    "retweets": 16,
+    "comments": 9,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 43,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "반응형 디자인 개선 완료! 모바일, 태블릿, 데스크톱 모두 완벽해요. 📱💻",
+    "images": [
+      "https://picsum.photos/500/300?random=39",
+      "https://picsum.photos/500/300?random=40"
+    ],
+    "createdAt": "2024-01-10T23:15:00Z",
+    "likes": 79,
+    "retweets": 30,
+    "comments": 22,
+    "isLiked": true,
+    "isRetweeted": true
+  },
+  {
+    "id": 44,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "API 버전 관리 시스템 구축 완료. 하위 호환성을 유지하면서 업데이트할 수 있어요!",
+    "images": [],
+    "createdAt": "2024-01-10T21:00:00Z",
+    "likes": 63,
+    "retweets": 24,
+    "comments": 16,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 45,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "에러 추적 시스템 구축 완료. Sentry로 실시간 에러 모니터링이 가능해요! 🐛",
+    "images": ["https://picsum.photos/500/300?random=41"],
+    "createdAt": "2024-01-10T18:45:00Z",
+    "likes": 96,
+    "retweets": 36,
+    "comments": 26,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 46,
+    "author": {
+      "name": "강데이터",
+      "username": "kangdata",
+      "profileImage": "https://picsum.photos/40/40?random=8",
+      "verified": false
+    },
+    "content": "머신러닝 모델 A/B 테스트 진행 중입니다. 어떤 모델이 더 나은지 확인해볼게요! 🤖",
+    "images": [],
+    "createdAt": "2024-01-10T16:30:00Z",
+    "likes": 50,
+    "retweets": 19,
+    "comments": 13,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 47,
+    "author": {
+      "name": "윤모바일",
+      "username": "yoonmobile",
+      "profileImage": "https://picsum.photos/40/40?random=9",
+      "verified": true
+    },
+    "content": "앱 업데이트 배포 완료! 새로운 기능들이 추가되었어요. 업데이트해주세요! 🎊",
+    "images": [
+      "https://picsum.photos/500/300?random=42",
+      "https://picsum.photos/500/300?random=43"
+    ],
+    "createdAt": "2024-01-10T14:15:00Z",
+    "likes": 118,
+    "retweets": 44,
+    "comments": 32,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 48,
+    "author": {
+      "name": "임클라우드",
+      "username": "limcloud",
+      "profileImage": "https://picsum.photos/40/40?random=13",
+      "verified": false
+    },
+    "content": "클라우드 비용 최적화 완료! 불필요한 리소스를 정리했어요. 💵",
+    "images": [],
+    "createdAt": "2024-01-10T12:00:00Z",
+    "likes": 42,
+    "retweets": 15,
+    "comments": 8,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 49,
+    "author": {
+      "name": "한보안",
+      "username": "hansecurity",
+      "profileImage": "https://picsum.photos/40/40?random=14",
+      "verified": true
+    },
+    "content": "보안 감사 완료! 모든 취약점을 해결했어요. 안전한 서비스를 제공할 수 있어요! 🛡️",
+    "images": ["https://picsum.photos/500/300?random=44"],
+    "createdAt": "2024-01-10T09:45:00Z",
+    "likes": 89,
+    "retweets": 34,
+    "comments": 20,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 50,
+    "author": {
+      "name": "서데브옵스",
+      "username": "seodevops",
+      "profileImage": "https://picsum.photos/40/40?random=16",
+      "verified": false
+    },
+    "content": "자동 백업 시스템 구축 완료! 데이터 손실 걱정 없어요. 💾",
+    "images": [],
+    "createdAt": "2024-01-10T07:30:00Z",
+    "likes": 57,
+    "retweets": 22,
+    "comments": 15,
+    "isLiked": true,
+    "isRetweeted": true
+  },
+  {
+    "id": 51,
+    "author": {
+      "name": "김개발",
+      "username": "kimdev",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "코드 스플리팅으로 초기 로딩 시간을 단축했어요! 사용자 경험이 개선되었습니다. ⚡",
+    "images": ["https://picsum.photos/500/300?random=45"],
+    "createdAt": "2024-01-10T05:15:00Z",
+    "likes": 111,
+    "retweets": 42,
+    "comments": 29,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 52,
+    "author": {
+      "name": "이디자인",
+      "username": "leedesign",
+      "profileImage": "https://picsum.photos/40/40?random=2",
+      "verified": false
+    },
+    "content": "컬러 팔레트 개선 완료! 브랜드 아이덴티티가 더 명확해졌어요. 🎨",
+    "images": [],
+    "createdAt": "2024-01-10T03:00:00Z",
+    "likes": 39,
+    "retweets": 14,
+    "comments": 6,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 53,
+    "author": {
+      "name": "박프론트",
+      "username": "parkfront",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "인터랙션 테스트 완료! 모든 사용자 플로우가 정상 작동해요. ✅",
+    "images": [
+      "https://picsum.photos/500/300?random=46",
+      "https://picsum.photos/500/300?random=47"
+    ],
+    "createdAt": "2024-01-09T23:45:00Z",
+    "likes": 74,
+    "retweets": 28,
+    "comments": 20,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
+    "id": 54,
+    "author": {
+      "name": "최백엔드",
+      "username": "choibackend",
+      "profileImage": "https://picsum.photos/40/40?random=5",
+      "verified": false
+    },
+    "content": "데이터베이스 마이그레이션 완료! 스키마 변경이 성공적으로 적용되었어요.",
+    "images": [],
+    "createdAt": "2024-01-09T21:30:00Z",
+    "likes": 47,
+    "retweets": 17,
+    "comments": 10,
+    "isLiked": true,
+    "isRetweeted": false
+  },
+  {
+    "id": 55,
+    "author": {
+      "name": "정풀스택",
+      "username": "jungfullstack",
+      "profileImage": "https://picsum.photos/40/40?random=6",
+      "verified": true
+    },
+    "content": "문서화 작업 완료! API 문서가 자동으로 생성되어요. 개발자들이 좋아할 거예요! 📖",
+    "images": ["https://picsum.photos/500/300?random=48"],
+    "createdAt": "2024-01-09T19:15:00Z",
+    "likes": 85,
+    "retweets": 32,
+    "comments": 23,
+    "isLiked": false,
+    "isRetweeted": false
+  }
+]
