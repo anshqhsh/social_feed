@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "/Users/joonhyuklee/.nvm/versions/node/v20.19.4/bin/npx",
+      "args": ["shadcn@latest", "mcp"]
+    }
+  }
+}
