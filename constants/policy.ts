@@ -1,0 +1,3 @@
+const MAX_REPLY_TEXT_LENGTH = 280;
+
+export { MAX_REPLY_TEXT_LENGTH };
