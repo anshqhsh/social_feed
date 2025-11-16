@@ -127,18 +127,29 @@ export const toggleRetweet = async (postId: number): Promise<Post | null> => {
 /**
  * 댓글 추가
  * @param postId 게시물 ID
+ * @param content 댓글 내용
+ * @param images 이미지 URL 배열 (선택)
  * @returns 업데이트된 게시물 정보
  */
-export const addComment = async (postId: number): Promise<Post | null> => {
+export const addComment = async (
+  postId: number,
+  content: string,
+  images: string[] = []
+): Promise<Post | null> => {
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/comment`, {
     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ content, images }),
   });
 
   if (!response.ok) {
     if (response.status === 404) {
       return null;
     }
-    throw new Error("댓글 추가에 실패했습니다.");
+    const error = await response.json();
+    throw new Error(error.error || "댓글 추가에 실패했습니다.");
   }
 
   return response.json();

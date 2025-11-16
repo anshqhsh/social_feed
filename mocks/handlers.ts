@@ -172,10 +172,29 @@ export const handlers = [
   }),
 
   // 댓글 추가
-  http.post("/api/posts/:id/comment", async ({ params }) => {
+  http.post("/api/posts/:id/comment", async ({ params, request }) => {
     await delay(500);
 
     const { id } = params;
+    const body = (await request.json()) as {
+      content: string;
+      images?: string[];
+    };
+
+    if (!body.content || body.content.trim().length === 0) {
+      return HttpResponse.json(
+        { error: "댓글 내용을 입력해주세요." },
+        { status: 400 }
+      );
+    }
+
+    if (body.content.length > 280) {
+      return HttpResponse.json(
+        { error: "댓글은 280자 이하여야 합니다." },
+        { status: 400 }
+      );
+    }
+
     const posts = mockPosts;
     const index = posts.findIndex((p) => p.id === Number(id));
 
