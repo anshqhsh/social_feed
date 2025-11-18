@@ -11,7 +11,7 @@ interface PostListProps {
   error: string | null;
   targetRef: (node?: Element | null) => void;
   refetch: () => void;
-  updatePost: (updatedPost: Post) => void;
+  updatePost?: (updatedPost: Post) => void;
   emptyMessage?: string;
   className?: string;
 }
