@@ -1,20 +1,36 @@
 import type { Post, FetchPostsResponse } from "@/fetures/posts/api/types/post";
+import { mockApi } from "@/lib/api/mock-data";
 
+// MSW 비활성화 - 직접 JSON 파일 사용
+const USE_MOCK_API = true;
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 /**
  * 게시물 조회 (무한 스크롤용)
  * @param page 페이지 번호 (1부터 시작)
  * @param limit 페이지당 게시물 수
+ * @param username 특정 사용자의 게시물만 조회 (선택)
  * @returns 게시물 목록과 다음 페이지 정보
  */
 export const fetchPosts = async (
   page: number = 1,
-  limit: number = 10
+  limit: number = 10,
+  username?: string
 ): Promise<FetchPostsResponse> => {
-  const response = await fetch(
-    `${API_BASE_URL}/posts?page=${page}&limit=${limit}`
-  );
+  if (USE_MOCK_API) {
+    return mockApi.fetchPosts(page, limit, username);
+  }
+
+  const params = new URLSearchParams({
+    page: page.toString(),
+    limit: limit.toString(),
+  });
+
+  if (username) {
+    params.append("username", username);
+  }
+
+  const response = await fetch(`${API_BASE_URL}/posts?${params.toString()}`);
 
   if (!response.ok) {
     throw new Error("게시물을 불러오는데 실패했습니다.");
@@ -29,6 +45,10 @@ export const fetchPosts = async (
  * @returns 게시물 정보
  */
 export const fetchPostById = async (postId: number): Promise<Post | null> => {
+  if (USE_MOCK_API) {
+    return mockApi.fetchPostById(postId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts/${postId}`);
 
   if (!response.ok) {
@@ -51,6 +71,10 @@ export const createPost = async (
   content: string,
   images: string[] = []
 ): Promise<Post> => {
+  if (USE_MOCK_API) {
+    return mockApi.createPost(content, images);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts`, {
     method: "POST",
     headers: {
@@ -73,6 +97,10 @@ export const createPost = async (
  * @returns 성공 여부
  */
 export const deletePost = async (postId: number): Promise<boolean> => {
+  if (USE_MOCK_API) {
+    return mockApi.deletePost(postId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts/${postId}`, {
     method: "DELETE",
   });
@@ -90,6 +118,10 @@ export const deletePost = async (postId: number): Promise<boolean> => {
  * @returns 업데이트된 게시물 정보
  */
 export const toggleLike = async (postId: number): Promise<Post | null> => {
+  if (USE_MOCK_API) {
+    return mockApi.toggleLike(postId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/like`, {
     method: "POST",
   });
@@ -110,6 +142,19 @@ export const toggleLike = async (postId: number): Promise<Post | null> => {
  * @returns 업데이트된 게시물 정보
  */
 export const toggleRetweet = async (postId: number): Promise<Post | null> => {
+  return retweet(postId);
+};
+
+/**
+ * 리트윗
+ * @param postId 게시물 ID
+ * @returns 업데이트된 게시물 정보
+ */
+export const retweet = async (postId: number): Promise<Post | null> => {
+  if (USE_MOCK_API) {
+    return mockApi.retweet(postId);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/retweet`, {
     method: "POST",
   });
@@ -136,6 +181,10 @@ export const addComment = async (
   content: string,
   images: string[] = []
 ): Promise<Post | null> => {
+  if (USE_MOCK_API) {
+    return mockApi.addComment(postId, content, images);
+  }
+
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/comment`, {
     method: "POST",
     headers: {
@@ -150,6 +199,61 @@ export const addComment = async (
     }
     const error = await response.json();
     throw new Error(error.error || "댓글 추가에 실패했습니다.");
+  }
+
+  return response.json();
+};
+
+/**
+ * 북마크 토글
+ * @param postId 게시물 ID
+ * @returns 업데이트된 게시물 정보
+ */
+export const toggleBookmark = async (postId: number): Promise<Post | null> => {
+  if (USE_MOCK_API) {
+    return mockApi.toggleBookmark(postId);
+  }
+
+  const response = await fetch(`${API_BASE_URL}/posts/${postId}/bookmark`, {
+    method: "POST",
+  });
+
+  if (!response.ok) {
+    if (response.status === 404) {
+      return null;
+    }
+    throw new Error("북마크 처리에 실패했습니다.");
+  }
+
+  return response.json();
+};
+
+/**
+ * 저장한 포스트 조회 (무한 스크롤용)
+ * 북마크 JSON을 직접 기반으로 동작하는 전용 API 사용
+ * @param page 페이지 번호 (1부터 시작)
+ * @param limit 페이지당 게시물 수
+ * @returns 게시물 목록과 다음 페이지 정보
+ */
+export const fetchBookmarkedPosts = async (
+  page: number = 1,
+  limit: number = 10
+): Promise<FetchPostsResponse> => {
+  if (USE_MOCK_API) {
+    return mockApi.fetchBookmarkedPosts(page, limit);
+  }
+
+  const params = new URLSearchParams({
+    page: page.toString(),
+    limit: limit.toString(),
+  });
+
+  const response = await fetch(
+    `${API_BASE_URL}/bookmarks?${params.toString()}`
+  );
+
+  if (!response.ok) {
+    throw new Error("저장한 포스트를 불러오는데 실패했습니다.");
   }
 
   return response.json();

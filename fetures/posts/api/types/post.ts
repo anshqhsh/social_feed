@@ -31,3 +31,8 @@ export interface FetchPostsResponse {
   hasMore: boolean;
   nextPage: number;
 }
+
+export interface Bookmark {
+  userId: string;
+  postId: number;
+}

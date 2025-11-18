@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Heart, MessageCircle, Repeat2, Share2 } from "lucide-react";
+import { Heart, MessageCircle, Repeat2, Share2, Bookmark } from "lucide-react";
 
 interface ActionContainerProps {
   comments: number;
@@ -8,9 +8,11 @@ interface ActionContainerProps {
   likes: number;
   isLiked: boolean;
   isRetweeted: boolean;
+  isBookmarked?: boolean;
   handleComment: () => void;
   handleRetweet: () => void;
   handleLike: () => void;
+  handleBookmark?: () => void;
   handleShare?: () => void;
 }
 
@@ -20,9 +22,11 @@ export function ActionContainer({
   likes,
   isLiked,
   isRetweeted,
+  isBookmarked = false,
   handleComment,
   handleRetweet,
   handleLike,
+  handleBookmark,
   handleShare,
 }: ActionContainerProps) {
   return (
@@ -65,6 +69,21 @@ export function ActionContainer({
         <Heart className={cn("h-4 w-4", isLiked && "fill-current")} />
         {likes > 0 && <span className="ml-1 text-[13px]">{likes}</span>}
       </Button>
+
+      {/* 북마크 */}
+      {handleBookmark && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn(
+            "text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full h-8 px-2",
+            isBookmarked && "text-primary"
+          )}
+          onClick={handleBookmark}
+        >
+          <Bookmark className={cn("h-4 w-4", isBookmarked && "fill-current")} />
+        </Button>
+      )}
 
       {/* 공유 */}
       <Button

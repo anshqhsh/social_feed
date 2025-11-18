@@ -8,6 +8,7 @@ import { useUpdatePost } from "./use-update-post";
 interface UsePostsOptions {
   pageSize?: number;
   threshold?: number;
+  username?: string;
 }
 
 interface UsePostsReturn {
@@ -22,7 +23,7 @@ interface UsePostsReturn {
 }
 
 export function usePosts(options: UsePostsOptions = {}) {
-  const { pageSize = 10, threshold = 0.1 } = options;
+  const { pageSize = 10, threshold = 0.1, username } = options;
   const { updatePost } = useUpdatePost();
 
   const {
@@ -34,9 +35,9 @@ export function usePosts(options: UsePostsOptions = {}) {
     error,
     refetch,
   } = useInfiniteQuery({
-    queryKey: ["posts"],
+    queryKey: ["posts", username],
     queryFn: ({ pageParam = 1 }: { pageParam: number }) =>
-      fetchPosts(pageParam, pageSize),
+      fetchPosts(pageParam, pageSize, username),
     getNextPageParam: (lastPage: FetchPostsResponse) =>
       lastPage.hasMore ? lastPage.nextPage : undefined,
     initialPageParam: 1,
