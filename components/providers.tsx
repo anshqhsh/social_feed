@@ -19,7 +19,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    // MSW 비활성화 - 직접 JSON 파일 사용
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }

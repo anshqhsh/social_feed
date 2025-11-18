@@ -1,8 +1,5 @@
 import type { Post, FetchPostsResponse } from "@/fetures/posts/api/types/post";
-import { mockApi } from "@/lib/api/mock-data";
 
-// MSW 비활성화 - 직접 JSON 파일 사용
-const USE_MOCK_API = true;
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api";
 
 /**
@@ -17,10 +14,6 @@ export const fetchPosts = async (
   limit: number = 10,
   username?: string
 ): Promise<FetchPostsResponse> => {
-  if (USE_MOCK_API) {
-    return mockApi.fetchPosts(page, limit, username);
-  }
-
   const params = new URLSearchParams({
     page: page.toString(),
     limit: limit.toString(),
@@ -45,10 +38,6 @@ export const fetchPosts = async (
  * @returns 게시물 정보
  */
 export const fetchPostById = async (postId: number): Promise<Post | null> => {
-  if (USE_MOCK_API) {
-    return mockApi.fetchPostById(postId);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}`);
 
   if (!response.ok) {
@@ -71,10 +60,6 @@ export const createPost = async (
   content: string,
   images: string[] = []
 ): Promise<Post> => {
-  if (USE_MOCK_API) {
-    return mockApi.createPost(content, images);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts`, {
     method: "POST",
     headers: {
@@ -97,10 +82,6 @@ export const createPost = async (
  * @returns 성공 여부
  */
 export const deletePost = async (postId: number): Promise<boolean> => {
-  if (USE_MOCK_API) {
-    return mockApi.deletePost(postId);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}`, {
     method: "DELETE",
   });
@@ -118,10 +99,6 @@ export const deletePost = async (postId: number): Promise<boolean> => {
  * @returns 업데이트된 게시물 정보
  */
 export const toggleLike = async (postId: number): Promise<Post | null> => {
-  if (USE_MOCK_API) {
-    return mockApi.toggleLike(postId);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/like`, {
     method: "POST",
   });
@@ -151,10 +128,6 @@ export const toggleRetweet = async (postId: number): Promise<Post | null> => {
  * @returns 업데이트된 게시물 정보
  */
 export const retweet = async (postId: number): Promise<Post | null> => {
-  if (USE_MOCK_API) {
-    return mockApi.retweet(postId);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/retweet`, {
     method: "POST",
   });
@@ -181,10 +154,6 @@ export const addComment = async (
   content: string,
   images: string[] = []
 ): Promise<Post | null> => {
-  if (USE_MOCK_API) {
-    return mockApi.addComment(postId, content, images);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/comment`, {
     method: "POST",
     headers: {
@@ -210,10 +179,6 @@ export const addComment = async (
  * @returns 업데이트된 게시물 정보
  */
 export const toggleBookmark = async (postId: number): Promise<Post | null> => {
-  if (USE_MOCK_API) {
-    return mockApi.toggleBookmark(postId);
-  }
-
   const response = await fetch(`${API_BASE_URL}/posts/${postId}/bookmark`, {
     method: "POST",
   });
@@ -239,10 +204,6 @@ export const fetchBookmarkedPosts = async (
   page: number = 1,
   limit: number = 10
 ): Promise<FetchPostsResponse> => {
-  if (USE_MOCK_API) {
-    return mockApi.fetchBookmarkedPosts(page, limit);
-  }
-
   const params = new URLSearchParams({
     page: page.toString(),
     limit: limit.toString(),

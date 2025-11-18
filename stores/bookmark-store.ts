@@ -3,7 +3,6 @@ import {
   toggleBookmark,
   fetchBookmarkedPosts,
 } from "@/fetures/posts/api/posts";
-import type { Post } from "@/fetures/posts/api/types/post";
 
 interface BookmarkState {
   bookmarkedPostIds: number[];
