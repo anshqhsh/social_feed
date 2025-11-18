@@ -1,7 +1,7 @@
 {
   "id": "user123",
-  "name": "내 이름",
-  "username": "myusername",
+  "name": "이준혁",
+  "username": "ian",
   "profileImage": "https://picsum.photos/40/40?random=99",
   "verified": false
 }

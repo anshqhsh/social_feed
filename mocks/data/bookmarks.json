@@ -1,0 +1,46 @@
+[
+  {
+    "userId": "user123",
+    "postId": 2
+  },
+  {
+    "userId": "user456",
+    "postId": 2
+  },
+  {
+    "userId": "user123",
+    "postId": 5
+  },
+  {
+    "userId": "user789",
+    "postId": 5
+  },
+  {
+    "userId": "user123",
+    "postId": 9
+  },
+  {
+    "userId": "user123",
+    "postId": 15
+  },
+  {
+    "userId": "user123",
+    "postId": 21
+  },
+  {
+    "userId": "user123",
+    "postId": 30
+  },
+  {
+    "userId": "user123",
+    "postId": 37
+  },
+  {
+    "userId": "user123",
+    "postId": 43
+  },
+  {
+    "userId": "user123",
+    "postId": 50
+  }
+]

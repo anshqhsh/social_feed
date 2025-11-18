@@ -1,5 +1,42 @@
 [
   {
+    "id": 121231,
+    "author": {
+      "name": "이준혁",
+      "username": "ian",
+      "profileImage": "https://picsum.photos/40/40?random=1",
+      "verified": true
+    },
+    "content": "오늘 React 18의 새로운 기능들을 공부했습니다! Concurrent Features가 정말 흥미롭네요 🚀 #React #개발자",
+    "images": ["https://picsum.photos/500/300?random=1"],
+    "createdAt": "2024-01-15T10:30:00Z",
+    "likes": 42,
+    "retweets": 12,
+    "comments": 8,
+    "isLiked": false,
+    "isRetweeted": false
+  },
+  {
+    "id": 34112,
+    "author": {
+      "name": "이준혁",
+      "username": "ian",
+      "profileImage": "https://picsum.photos/40/40?random=3",
+      "verified": true
+    },
+    "content": "TypeScript와 함께하면 개발이 훨씬 안전해지네요. 타입 에러를 런타임 전에 잡을 수 있어서 좋아요! 💪",
+    "images": [
+      "https://picsum.photos/500/300?random=3",
+      "https://picsum.photos/500/300?random=4"
+    ],
+    "createdAt": "2024-01-15T08:00:00Z",
+    "likes": 67,
+    "retweets": 23,
+    "comments": 15,
+    "isLiked": false,
+    "isRetweeted": true
+  },
+  {
     "id": 1,
     "author": {
       "name": "김개발",

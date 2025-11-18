@@ -2,9 +2,10 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import { MSWProvider } from "./msw-provider";
+import { useInitializeUser } from "@/hooks/use-initialize-user";
 
 export function Providers({ children }: { children: React.ReactNode }) {
+  useInitializeUser();
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -18,8 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <MSWProvider>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-    </MSWProvider>
+    // MSW 비활성화 - 직접 JSON 파일 사용
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
