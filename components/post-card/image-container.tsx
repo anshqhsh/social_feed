@@ -13,6 +13,7 @@ import {
 
 interface ImageContainerProps {
   images: string[];
+  onImageClick?: (index: number) => void;
 }
 
 // 조건부로 화살표를 렌더링하는 컴포넌트
@@ -27,7 +28,7 @@ function ConditionalCarouselButtons() {
   );
 }
 
-export function ImageContainer({ images }: ImageContainerProps) {
+export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
   if (images.length === 0) {
     return null;
   }
@@ -36,7 +37,10 @@ export function ImageContainer({ images }: ImageContainerProps) {
   if (images.length === 1) {
     return (
       <div className="mb-3 rounded-2xl overflow-hidden border border-border max-w-[510px]">
-        <div className="relative aspect-video bg-muted w-full">
+        <div
+          onClick={() => onImageClick?.(0)}
+          className="relative aspect-video bg-muted w-full"
+        >
           <Image
             src={images[0]}
             alt="Post image"
@@ -62,7 +66,10 @@ export function ImageContainer({ images }: ImageContainerProps) {
         <CarouselContent>
           {images.map((image, index) => (
             <CarouselItem key={index}>
-              <div className="relative aspect-video bg-muted w-full">
+              <div
+                onClick={() => onImageClick?.(index)}
+                className="relative aspect-video bg-muted w-full cursor-pointer hover:opacity-90 transition-opacity"
+              >
                 <Image
                   src={image}
                   alt={`Post image ${index + 1}`}

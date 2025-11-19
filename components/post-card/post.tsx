@@ -7,6 +7,9 @@ import type { Post } from "@/fetures/posts/api/types/post";
 import { formatPostDate } from "@/utils/date";
 import { ImageContainer } from "./image-container";
 
+import ImageModal from "./image-modal";
+import { useState } from "react";
+
 interface PostContentProps {
   post: Post;
   showImages?: boolean;
@@ -16,6 +19,14 @@ interface PostContentProps {
  * 게시물 내용을 표시하는 재사용 가능한 컴포넌트
  */
 export function PostContent({ post, showImages = true }: PostContentProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenModal = (index: number) => {
+    setIsModalOpen(true);
+  };
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
   return (
     <div className="flex gap-3">
       {/* 프로필 이미지 */}
@@ -65,7 +76,17 @@ export function PostContent({ post, showImages = true }: PostContentProps) {
 
         {/* 이미지 */}
         {showImages && post.images.length > 0 && (
-          <ImageContainer images={post.images} />
+          <>
+            <ImageContainer
+              images={post.images}
+              onImageClick={handleOpenModal}
+            />
+            <ImageModal
+              images={post.images}
+              open={isModalOpen}
+              onOpenChange={handleCloseModal}
+            />
+          </>
         )}
       </div>
     </div>
