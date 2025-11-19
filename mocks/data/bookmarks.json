@@ -41,10 +41,14 @@
   },
   {
     "userId": "user123",
+    "postId": 34112
+  },
+  {
+    "userId": "user123",
     "postId": 121231
   },
   {
     "userId": "user123",
-    "postId": 34112
+    "postId": 121234
   }
 ]
