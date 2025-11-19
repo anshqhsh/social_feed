@@ -142,7 +142,7 @@ export function PostComposer({
           value={content}
           onChange={(e) => setContent(e.target.value)}
           maxLength={maxLength}
-          className="min-h-[100px] resize-none border-0 p-0 text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
+          className="min-h-[100px] resize-none border-none shadow-none text-[15px] focus-visible:ring-0 focus-visible:ring-offset-0"
         />
 
         {/* 이미지 미리보기 */}

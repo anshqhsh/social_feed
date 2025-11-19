@@ -20,7 +20,7 @@ export function ComposeCard() {
   };
 
   return (
-    <div className="px-4 py-3 border-b border-border">
+    <div className="px-4 py-3">
       <PostComposer type="post" onSubmit={handleSubmit} />
     </div>
   );

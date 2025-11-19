@@ -19,7 +19,7 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
   if (!user) return null;
 
   return (
-    <div className="border-b border-border">
+    <div>
       {/* 프로필 정보 */}
       <div className="px-4 pt-4 pb-4">
         <div className="mb-4">
