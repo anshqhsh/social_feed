@@ -10,17 +10,15 @@ import { ActionContainer } from "./action-container";
 import { ReplyDialog } from "./reply-dialog";
 import { RetweetDialog } from "./retweet-dialog";
 import { Repeat2 } from "lucide-react";
-import { useUserStore } from "@/stores/user-store";
 import { Card } from "@/components/ui/card";
 
 interface PostCardProps {
   post: Post;
   onUpdate?: (updatedPost: Post) => void;
-  onRefetch?: () => void;
 }
 
 // isRetweeted: true면 내가 리트윗한 글로 표시
-export function PostCard({ post, onUpdate, onRefetch }: PostCardProps) {
+export function PostCard({ post, onUpdate }: PostCardProps) {
   const [isLiked, setIsLiked] = useState(post.isLiked);
   const [isRetweeted, setIsRetweeted] = useState(post.isRetweeted);
   const [likes, setLikes] = useState(post.likes);
@@ -28,8 +26,6 @@ export function PostCard({ post, onUpdate, onRefetch }: PostCardProps) {
   const [comments, setComments] = useState(post.comments);
   const [isReplyDialogOpen, setIsReplyDialogOpen] = useState(false);
   const [isRetweetDialogOpen, setIsRetweetDialogOpen] = useState(false);
-
-  const user = useUserStore((state) => state.user);
 
   // 북마크 상태
   const isBookmarked = useBookmarkStore((state) => state.isBookmarked(post.id));

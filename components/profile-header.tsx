@@ -1,8 +1,8 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Calendar, Check } from "lucide-react";
-import dayjs from "dayjs";
+import { Check } from "lucide-react";
+
 import "dayjs/locale/ko";
 
 interface ProfileHeaderProps {

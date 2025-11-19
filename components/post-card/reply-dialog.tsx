@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import {
   Dialog,
@@ -13,7 +12,6 @@ import type { Post } from "@/fetures/posts/api/types/post";
 import { addComment } from "@/fetures/posts/api/posts";
 import { PostContent } from "./post";
 import { PostComposer } from "@/components/post-composer";
-import { MAX_REPLY_TEXT_LENGTH } from "@/constants/policy";
 
 interface ReplyDialogProps {
   post: Post;

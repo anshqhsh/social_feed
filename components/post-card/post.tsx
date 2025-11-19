@@ -21,7 +21,7 @@ interface PostContentProps {
 export function PostContent({ post, showImages = true }: PostContentProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleOpenModal = (index: number) => {
+  const handleOpenModal = () => {
     setIsModalOpen(true);
   };
 

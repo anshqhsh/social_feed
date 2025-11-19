@@ -66,12 +66,7 @@ export function PostList({
   const content = (
     <div className="container mx-auto max-w-[600px] px-4">
       {posts.map((post) => (
-        <PostCard
-          key={post.id}
-          post={post}
-          onUpdate={updatePost}
-          onRefetch={refetch}
-        />
+        <PostCard key={post.id} post={post} onUpdate={updatePost} />
       ))}
 
       {/* 무한 스크롤 트리거 */}

@@ -14,7 +14,7 @@ export async function POST(
   try {
     const { id } = await params;
     const body = await request.json();
-    const { content, images = [] } = body;
+    const { content } = body;
 
     if (!content || content.trim().length === 0) {
       return NextResponse.json(

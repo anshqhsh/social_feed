@@ -7,7 +7,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUserStore } from "@/stores/user-store";
 import { usePosts } from "@/hooks/use-posts";
 import { useBookmarkedPosts } from "@/hooks/use-bookmarked-posts";
-import { MessageSquare, Image as ImageIcon } from "lucide-react";
 
 export default function ProfilePage() {
   const user = useUserStore((state) => state.user);
