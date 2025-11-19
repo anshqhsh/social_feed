@@ -7,7 +7,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUserStore } from "@/stores/user-store";
-import { MAX_REPLY_TEXT_LENGTH } from "@/constants/policy";
+import {
+  MAX_IMAGES_PER_POST,
+  MAX_POST_TEXT_LENGTH,
+  MAX_REPLY_TEXT_LENGTH,
+  MAX_RETWEET_TEXT_LENGTH,
+} from "@/constants/policy";
 
 interface PostComposerProps {
   type: "reply" | "retweet" | "post";
@@ -32,13 +37,13 @@ const TYPE_CONFIG = {
     placeholder: "리트윗에 메시지 추가...",
     submitLabel: "리트윗",
     submittingLabel: "리트윗 중...",
-    maxLength: MAX_REPLY_TEXT_LENGTH,
+    maxLength: MAX_RETWEET_TEXT_LENGTH,
   },
   post: {
     placeholder: "무슨 일이 일어나고 있나요?",
     submitLabel: "게시",
     submittingLabel: "게시 중...",
-    maxLength: MAX_REPLY_TEXT_LENGTH,
+    maxLength: MAX_POST_TEXT_LENGTH,
   },
 };
 
@@ -83,14 +88,19 @@ export function PostComposer({
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
-    if (!files || files.length === 0 || images.length >= 4) return;
+    if (!files || files.length === 0 || images.length >= MAX_IMAGES_PER_POST) {
+      return;
+    }
 
     setIsUploading(true);
     try {
       const formData = new FormData();
 
       // 최대 4개까지만 업로드
-      const filesToUpload = Array.from(files).slice(0, 4 - images.length);
+      const filesToUpload = Array.from(files).slice(
+        0,
+        MAX_IMAGES_PER_POST - images.length
+      );
       filesToUpload.forEach((file) => {
         formData.append("images", file);
       });
@@ -178,7 +188,7 @@ export function PostComposer({
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
           <label
             className={`cursor-pointer ${
-              isUploading || images.length >= 4
+              isUploading || images.length >= MAX_IMAGES_PER_POST
                 ? "opacity-50 cursor-not-allowed"
                 : ""
             }`}
@@ -189,7 +199,7 @@ export function PostComposer({
               multiple
               onChange={handleImageUpload}
               className="hidden"
-              disabled={isUploading || images.length >= 4}
+              disabled={isUploading || images.length >= MAX_IMAGES_PER_POST}
               aria-label="이미지 업로드"
             />
             <ImageIcon className="h-5 w-5 text-primary hover:text-primary/80" />

@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { ComposeCard } from "@/components/compose-card";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import * as postsApi from "@/fetures/posts/api/posts";
+import { MAX_POST_TEXT_LENGTH } from "@/constants/policy";
 
 // Mock API
 jest.mock("@/fetures/posts/api/posts", () => ({
@@ -55,7 +56,6 @@ describe("ComposeCard Component", () => {
 
   it("✅ 게시물 작성 시 글자 수 제한이 적용되는가?", async () => {
     const user = userEvent.setup();
-    const MAX_LENGTH = 280;
 
     render(<ComposeCard />, { wrapper });
 
@@ -63,21 +63,21 @@ describe("ComposeCard Component", () => {
       /무슨 일이 일어나고 있나요/i
     ) as HTMLTextAreaElement;
 
-    expect(textarea).toHaveAttribute("maxLength", String(MAX_LENGTH));
+    expect(textarea).toHaveAttribute("maxLength", String(MAX_POST_TEXT_LENGTH));
 
     // 최대 길이까지 입력 시도
-    const longText = "a".repeat(MAX_LENGTH);
+    const longText = "a".repeat(MAX_POST_TEXT_LENGTH);
     await user.type(textarea, longText);
 
     expect(textarea).toHaveValue(longText);
-    expect(textarea.value.length).toBeLessThanOrEqual(MAX_LENGTH);
+    expect(textarea.value.length).toBeLessThanOrEqual(MAX_POST_TEXT_LENGTH);
   });
 
   it("글자 수 카운터가 표시되는가?", async () => {
     render(<ComposeCard />, { wrapper });
 
-    // 초기 280자 표시
-    expect(screen.getByText("280")).toBeInTheDocument();
+    // 초기 최대 글자 수 표시
+    expect(screen.getByText(String(MAX_POST_TEXT_LENGTH))).toBeInTheDocument();
   });
 
   it("텍스트 입력이 정상적으로 작동하는가?", async () => {

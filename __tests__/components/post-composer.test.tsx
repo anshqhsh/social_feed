@@ -2,6 +2,7 @@ import "@testing-library/jest-dom";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PostComposer } from "@/components/post-composer";
+import { MAX_POST_TEXT_LENGTH } from "@/constants/policy";
 
 jest.mock("@/stores/user-store", () => ({
   useUserStore: jest.fn((selector) =>
@@ -34,7 +35,6 @@ describe("PostComposer Component", () => {
 
   it("✅ 게시물 작성 시 글자 수 제한이 적용되는가?", async () => {
     const user = userEvent.setup();
-    const MAX_LENGTH = 280;
 
     render(<PostComposer type="post" onSubmit={mockOnSubmit} />);
 
@@ -42,22 +42,25 @@ describe("PostComposer Component", () => {
       "무슨 일이 일어나고 있나요?"
     ) as HTMLTextAreaElement;
 
-    // textarea에 maxLength 속성이 280으로 설정되어 있는지 확인
-    expect(textarea).toHaveAttribute("maxLength", String(MAX_LENGTH));
+    // textarea에 정책상 최대 글자 수가 적용되는지 확인
+    expect(textarea).toHaveAttribute(
+      "maxLength",
+      String(MAX_POST_TEXT_LENGTH)
+    );
 
-    // 280자 정확히 입력
-    const text280 = "a".repeat(280);
+    // 최대 길이까지 입력
+    const text280 = "a".repeat(MAX_POST_TEXT_LENGTH);
     await user.clear(textarea);
     await user.type(textarea, text280);
 
-    // 280자는 허용되므로 버튼 활성화
+    // 최대 글자 수는 허용되므로 버튼 활성화
     const submitButton = screen.getByRole("button", { name: /게시/ });
     await waitFor(() => {
       expect(submitButton).not.toBeDisabled();
     });
 
-    // maxLength로 인해 280자 이상은 입력되지 않음
-    expect(textarea.value.length).toBe(280);
+    // maxLength로 인해 최대 길이 이상은 입력되지 않음
+    expect(textarea.value.length).toBe(MAX_POST_TEXT_LENGTH);
   });
 
   it("남은 글자 수가 표시되는가?", async () => {
@@ -66,15 +69,20 @@ describe("PostComposer Component", () => {
 
     const textarea = screen.getByPlaceholderText("무슨 일이 일어나고 있나요?");
 
-    // 280자 표시되어야 함
-    expect(screen.getByText("280")).toBeInTheDocument();
+    // 최대 글자 수 표시되어야 함
+    expect(
+      screen.getByText(String(MAX_POST_TEXT_LENGTH))
+    ).toBeInTheDocument();
 
     // 10자 입력
     await user.type(textarea, "1234567890");
 
-    // 270자 표시되어야 함
+    const expectedRemaining = MAX_POST_TEXT_LENGTH - 10;
+
     await waitFor(() => {
-      expect(screen.getByText("270")).toBeInTheDocument();
+      expect(
+        screen.getByText(String(expectedRemaining))
+      ).toBeInTheDocument();
     });
   });
 

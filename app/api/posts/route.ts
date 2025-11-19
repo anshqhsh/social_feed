@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import type { Post, FetchPostsResponse } from "@/fetures/posts/api/types/post";
+import { MAX_POST_TEXT_LENGTH } from "@/constants/policy";
 
 const DATA_DIR = path.join(process.cwd(), "mocks/data");
 const POSTS_FILE = path.join(DATA_DIR, "posts.json");
@@ -65,9 +66,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (content.length > 280) {
+    if (content.length > MAX_POST_TEXT_LENGTH) {
       return NextResponse.json(
-        { error: "게시물은 280자 이하여야 합니다." },
+        { error: `게시물은 ${MAX_POST_TEXT_LENGTH}자 이하여야 합니다.` },
         { status: 400 }
       );
     }

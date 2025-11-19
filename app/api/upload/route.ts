@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
 import { writeFile } from "fs/promises";
+import {
+  MAX_IMAGE_FILE_SIZE_BYTES,
+  MAX_IMAGE_FILE_SIZE_MB,
+} from "@/constants/policy";
 
 const UPLOAD_DIR = path.join(process.cwd(), "public/images");
 
@@ -36,10 +40,12 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // 파일 크기 제한 (5MB)
-      if (file.size > 5 * 1024 * 1024) {
+      // 파일 크기 제한
+      if (file.size > MAX_IMAGE_FILE_SIZE_BYTES) {
         return NextResponse.json(
-          { error: "이미지 크기는 5MB 이하여야 합니다." },
+          {
+            error: `이미지 크기는 ${MAX_IMAGE_FILE_SIZE_MB}MB 이하여야 합니다.`,
+          },
           { status: 400 }
         );
       }
