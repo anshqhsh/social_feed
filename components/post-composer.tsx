@@ -57,6 +57,7 @@ export function PostComposer({
   const [content, setContent] = useState(initialContent);
   const [images, setImages] = useState<string[]>(initialImages);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   // type에 따른 기본값 설정
   const config = useMemo(() => TYPE_CONFIG[type], [type]);
@@ -80,10 +81,41 @@ export function PostComposer({
     }
   };
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file && images.length < 4) {
-      setImages([...images, URL.createObjectURL(file)]);
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0 || images.length >= 4) return;
+
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+
+      // 최대 4개까지만 업로드
+      const filesToUpload = Array.from(files).slice(0, 4 - images.length);
+      filesToUpload.forEach((file) => {
+        formData.append("images", file);
+      });
+
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "이미지 업로드에 실패했습니다.");
+      }
+
+      const data = await response.json();
+      setImages([...images, ...data.urls]);
+    } catch (error) {
+      console.error("이미지 업로드 실패:", error);
+      alert(
+        error instanceof Error ? error.message : "이미지 업로드에 실패했습니다."
+      );
+    } finally {
+      setIsUploading(false);
+      // input 초기화
+      e.target.value = "";
     }
   };
 
@@ -142,13 +174,20 @@ export function PostComposer({
 
         {/* 하단 액션 바 */}
         <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
-          <label className="cursor-pointer">
+          <label
+            className={`cursor-pointer ${
+              isUploading || images.length >= 4
+                ? "opacity-50 cursor-not-allowed"
+                : ""
+            }`}
+          >
             <input
               type="file"
               accept="image/*"
+              multiple
               onChange={handleImageUpload}
               className="hidden"
-              disabled={images.length >= 4}
+              disabled={isUploading || images.length >= 4}
               aria-label="이미지 업로드"
             />
             <ImageIcon className="h-5 w-5 text-primary hover:text-primary/80" />
@@ -180,12 +219,19 @@ export function PostComposer({
             <Button
               onClick={handleSubmit}
               disabled={
-                !content.trim() || content.length > maxLength || isSubmitting
+                !content.trim() ||
+                content.length > maxLength ||
+                isSubmitting ||
+                isUploading
               }
               size="sm"
               className="rounded-full"
             >
-              {isSubmitting ? finalSubmittingLabel : finalSubmitLabel}
+              {isSubmitting
+                ? finalSubmittingLabel
+                : isUploading
+                ? "업로드 중..."
+                : finalSubmitLabel}
             </Button>
           </div>
         </div>
