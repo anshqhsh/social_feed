@@ -131,7 +131,9 @@ export function PostComposer({
       {showAvatar && user && (
         <Avatar className="h-10 w-10 shrink-0">
           <AvatarImage src={user.profileImage} alt={user.name} />
-          <AvatarFallback>{user.name.charAt(0).toUpperCase()}</AvatarFallback>
+          <AvatarFallback>
+            {user.name?.charAt(0).toUpperCase() || "U"}
+          </AvatarFallback>
         </Avatar>
       )}
 

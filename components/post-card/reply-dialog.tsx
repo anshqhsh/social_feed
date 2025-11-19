@@ -7,6 +7,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import type { Post } from "@/fetures/posts/api/types/post";
 import { addComment } from "@/fetures/posts/api/posts";
@@ -37,15 +38,18 @@ export function ReplyDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-[600px] max-h-[90vh] overflow-y-auto p-0">
+      <DialogContent className="max-w-[600px] max-h-[90vh] p-0 flex flex-col">
         <DialogHeader>
           {/* 접근성을 위한 제목 숨김 */}
           <DialogTitle className="sr-only">댓글 작성</DialogTitle>
+          <DialogDescription className="sr-only">
+            게시물에 댓글을 작성할 수 있습니다.
+          </DialogDescription>
         </DialogHeader>
-        <div className="px-4 py-3">
+        <div className="px-4 py-3 w-full max-h-full overflow-y-auto">
           {/* 원본 게시물 */}
           <div className="pb-4 border-b border-border">
-            <PostContent post={post} />
+            <PostContent post={post} showImages={false} />
             <div className="mt-3 text-sm text-muted-foreground">
               Replying to{" "}
               <Link

@@ -6,7 +6,6 @@ import { ImageContainer } from "./image-container";
 
 interface ImageModalProps {
   images: string[];
-  initialIndex?: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }

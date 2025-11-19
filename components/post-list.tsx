@@ -64,7 +64,7 @@ export function PostList({
   }
 
   const content = (
-    <>
+    <div className="container mx-auto max-w-[600px] px-4">
       {posts.map((post) => (
         <PostCard
           key={post.id}
@@ -91,7 +91,7 @@ export function PostList({
           </p>
         </div>
       )}
-    </>
+    </div>
   );
 
   return content;
