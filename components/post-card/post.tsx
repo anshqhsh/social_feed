@@ -6,8 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { Post } from "@/fetures/posts/api/types/post";
 import { formatPostDate } from "@/utils/date";
 import { ImageContainer } from "./image-container";
-
-import ImageModal from "./image-modal";
+import { ImageModal } from "./image-modal";
 import { useState } from "react";
 
 interface PostContentProps {

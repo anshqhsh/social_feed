@@ -29,6 +29,7 @@ function ConditionalCarouselButtons() {
 }
 
 export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
+  console.log("images", images);
   if (images.length === 0) {
     return null;
   }
@@ -36,7 +37,7 @@ export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
   // 이미지가 1개일 때는 Carousel 없이 단순 표시
   if (images.length === 1) {
     return (
-      <div className="mb-3 rounded-2xl overflow-hidden border border-border max-w-[510px]">
+      <div className="w-full  mb-3 rounded-2xl overflow-hidden border border-border ">
         <div
           onClick={() => onImageClick?.(0)}
           className="relative aspect-video bg-muted w-full"
@@ -55,7 +56,7 @@ export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
 
   // 이미지가 여러 개일 때는 Carousel 사용
   return (
-    <div className="mb-3 rounded-2xl overflow-hidden border border-border max-w-[510px]">
+    <div className="w-full mb-3 rounded-2xl overflow-hidden border border-border ">
       <Carousel
         opts={{
           align: "start",
