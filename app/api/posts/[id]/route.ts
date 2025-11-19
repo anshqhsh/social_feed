@@ -9,10 +9,10 @@ const POSTS_FILE = path.join(DATA_DIR, "posts.json");
 // 특정 게시물 조회
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const fileContent = await fs.readFile(POSTS_FILE, "utf-8");
     const posts: Post[] = JSON.parse(fileContent);
     const post = posts.find((p) => p.id === Number(id));
@@ -37,10 +37,10 @@ export async function GET(
 // 게시물 삭제
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const fileContent = await fs.readFile(POSTS_FILE, "utf-8");
     const posts: Post[] = JSON.parse(fileContent);
     const filteredPosts = posts.filter((p) => p.id !== Number(id));

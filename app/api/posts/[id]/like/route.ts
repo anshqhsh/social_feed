@@ -9,10 +9,10 @@ const POSTS_FILE = path.join(DATA_DIR, "posts.json");
 // 좋아요 토글
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const fileContent = await fs.readFile(POSTS_FILE, "utf-8");
     const posts: Post[] = JSON.parse(fileContent);
     const index = posts.findIndex((p) => p.id === Number(id));
