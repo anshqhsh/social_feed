@@ -1,7 +1,8 @@
 import "@testing-library/jest-dom";
 import { render, screen, waitFor } from "@testing-library/react";
 import { Feed } from "@/components/feed";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { usePosts } from "@/hooks/use-posts";
+import { usePullToRefresh } from "@/hooks/use-pull-to-refresh";
 
 // Mock hooks
 jest.mock("@/hooks/use-posts", () => ({
@@ -34,9 +35,8 @@ jest.mock("@/stores/bookmark-store", () => ({
   ),
 }));
 
-const mockUsePosts = require("@/hooks/use-posts").usePosts;
-const mockUsePullToRefresh =
-  require("@/hooks/use-pull-to-refresh").usePullToRefresh;
+const mockUsePosts = usePosts as jest.Mock;
+const mockUsePullToRefresh = usePullToRefresh as jest.Mock;
 
 const mockPosts = [
   {

@@ -24,8 +24,7 @@
 .DS_Store
 *.pem
 
-# uploaded images
-/public/images
+
 
 # debug
 npm-debug.log*
