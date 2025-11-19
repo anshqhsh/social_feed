@@ -65,9 +65,9 @@ export function PostContent({ post, showImages = true }: PostContentProps) {
 
         {/* 본문 */}
         <div className="mb-3">
-          <p className="text-[15px] leading-5 whitespace-pre-wrap wrap-break-word">
+          <div className="text-[15px] leading-5 whitespace-pre-wrap wrap-break-word">
             {parseContent(post.content)}
-          </p>
+          </div>
         </div>
 
         {/* 이미지 */}
