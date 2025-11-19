@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Heart, MessageCircle, Repeat2, Share2, Bookmark } from "lucide-react";
+import { AnimatedCount } from "@/components/ui/animated-count";
 
 interface ActionContainerProps {
   comments: number;
@@ -9,6 +10,7 @@ interface ActionContainerProps {
   isLiked: boolean;
   isRetweeted: boolean;
   isBookmarked?: boolean;
+
   handleComment: () => void;
   handleRetweet: () => void;
   handleLike: () => void;
@@ -23,6 +25,7 @@ export function ActionContainer({
   isLiked,
   isRetweeted,
   isBookmarked = false,
+
   handleComment,
   handleRetweet,
   handleLike,
@@ -39,7 +42,9 @@ export function ActionContainer({
         onClick={handleComment}
       >
         <MessageCircle className="h-4 w-4" />
-        {comments > 0 && <span className="ml-1 text-[13px]">{comments}</span>}
+        {comments > 0 && (
+          <AnimatedCount count={comments} className="ml-1 text-[13px]" />
+        )}
       </Button>
 
       {/* 리트윗 */}
@@ -53,7 +58,12 @@ export function ActionContainer({
         onClick={handleRetweet}
       >
         <Repeat2 className="h-4 w-4" />
-        {retweets > 0 && <span className="ml-1 text-[13px]">{retweets}</span>}
+        {retweets > 0 && (
+          <AnimatedCount
+            count={retweets}
+            className={cn("ml-1 text-[13px]", isRetweeted && "text-green-500")}
+          />
+        )}
       </Button>
 
       {/* 좋아요 */}
@@ -67,7 +77,12 @@ export function ActionContainer({
         onClick={handleLike}
       >
         <Heart className={cn("h-4 w-4", isLiked && "fill-current")} />
-        {likes > 0 && <span className="ml-1 text-[13px]">{likes}</span>}
+        {likes > 0 && (
+          <AnimatedCount
+            count={likes}
+            className={cn("ml-1 text-[13px]", isLiked && "text-red-500")}
+          />
+        )}
       </Button>
 
       {/* 북마크 */}

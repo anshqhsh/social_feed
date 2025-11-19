@@ -14,8 +14,8 @@ export interface Post {
   likes: number;
   retweets: number;
   comments: number;
-  isLiked: boolean;
-  isRetweeted: boolean;
+  isLiked: boolean; // 내가 이 글에 좋아요를 눌렀는지
+  isRetweeted: boolean; // 내가 이 글을 리트윗했는지
 }
 
 export interface CurrentUser {

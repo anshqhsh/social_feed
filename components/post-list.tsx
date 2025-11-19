@@ -66,7 +66,12 @@ export function PostList({
   const content = (
     <>
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} onUpdate={updatePost} />
+        <PostCard
+          key={post.id}
+          post={post}
+          onUpdate={updatePost}
+          onRefetch={refetch}
+        />
       ))}
 
       {/* 무한 스크롤 트리거 */}

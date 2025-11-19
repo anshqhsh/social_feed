@@ -10,8 +10,28 @@ export function useUpdatePost() {
   const queryClient = useQueryClient();
 
   const updatePost = (updatedPost: Post) => {
-    queryClient.setQueryData<{ pages: FetchPostsResponse[] }>(
-      ["posts"],
+    // 모든 posts 관련 쿼리를 찾아서 업데이트
+    // ["posts", undefined], ["posts", "username"] 등
+    queryClient.setQueriesData<{ pages: FetchPostsResponse[] }>(
+      { queryKey: ["posts"] },
+      (oldData) => {
+        if (!oldData) return oldData;
+
+        return {
+          ...oldData,
+          pages: oldData.pages.map((page) => ({
+            ...page,
+            posts: page.posts.map((post) =>
+              post.id === updatedPost.id ? updatedPost : post
+            ),
+          })),
+        };
+      }
+    );
+
+    // 북마크된 포스트 목록도 업데이트
+    queryClient.setQueriesData<{ pages: FetchPostsResponse[] }>(
+      { queryKey: ["bookmarked-posts"] },
       (oldData) => {
         if (!oldData) return oldData;
 

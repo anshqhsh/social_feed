@@ -16,6 +16,7 @@ import { PostContent } from "./post";
 
 interface RetweetDialogProps {
   post: Post;
+  setIsRetweeted: (isRetweeted: boolean) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess?: (updatedPost: Post) => void;
@@ -23,6 +24,7 @@ interface RetweetDialogProps {
 
 export function RetweetDialog({
   post,
+  setIsRetweeted,
   open,
   onOpenChange,
   onSuccess,
@@ -37,6 +39,7 @@ export function RetweetDialog({
       if (updatedPost) {
         onOpenChange(false);
         onSuccess?.(updatedPost);
+        setIsRetweeted(updatedPost.isRetweeted);
       }
     } catch (error) {
       console.error("리트윗 실패:", error);
