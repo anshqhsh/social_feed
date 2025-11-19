@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import {
@@ -10,6 +11,7 @@ import {
   CarouselPrevious,
   useCarousel,
 } from "../ui/carousel";
+import { Skeleton } from "../ui/skeleton";
 
 interface ImageContainerProps {
   images: string[];
@@ -29,10 +31,15 @@ function ConditionalCarouselButtons() {
 }
 
 export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
-  console.log("images", images);
+  const [loadedImages, setLoadedImages] = useState<Set<number>>(new Set());
+
   if (images.length === 0) {
     return null;
   }
+
+  const handleImageLoad = (index: number) => {
+    setLoadedImages((prev) => new Set(prev).add(index));
+  };
 
   // 이미지가 1개일 때는 Carousel 없이 단순 표시
   if (images.length === 1) {
@@ -42,12 +49,15 @@ export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
           onClick={() => onImageClick?.(0)}
           className="relative aspect-video bg-muted w-full"
         >
+          {!loadedImages.has(0) && <Skeleton className="absolute inset-0" />}
           <Image
             src={images[0]}
             alt="Post image"
             fill
             className="object-cover"
             sizes="(max-width: 510px) 100vw, 510px"
+            loading="lazy"
+            onLoad={() => handleImageLoad(0)}
           />
         </div>
       </div>
@@ -71,12 +81,18 @@ export function ImageContainer({ images, onImageClick }: ImageContainerProps) {
                 onClick={() => onImageClick?.(index)}
                 className="relative aspect-video bg-muted w-full cursor-pointer hover:opacity-90 transition-opacity"
               >
+                <Skeleton className="absolute inset-0" />
+                {!loadedImages.has(index) && (
+                  <Skeleton className="absolute inset-0" />
+                )}
                 <Image
                   src={image}
                   alt={`Post image ${index + 1}`}
                   fill
                   className="object-cover"
                   sizes="(max-width: 510px) 100vw, 510px"
+                  loading="lazy"
+                  onLoad={() => handleImageLoad(index)}
                 />
               </div>
             </CarouselItem>
